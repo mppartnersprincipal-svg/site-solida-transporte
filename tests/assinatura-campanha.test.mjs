@@ -29,7 +29,8 @@ test("a virada do mês segue o horário de Brasília, não o UTC", () => {
   assert.equal(campanhaDoMes(new Date("2027-01-01T03:01:00Z")).slug, "institucional");
 });
 
-test("link da campanha: telemedicina em setembro/novembro, site nos outros meses", () => {
+test("link da campanha: telemedicina em setembro/novembro/dezembro, site nos outros meses", () => {
   assert.match(campanhaDoMes(new Date("2026-11-15T12:00:00-03:00")).link, /brcarga\.com\.br\/telemedicina/);
-  assert.match(campanhaDoMes(new Date("2026-12-15T12:00:00-03:00")).link, /solidatransporte\.com\.br\/\?utm_source=email/);
+  assert.match(campanhaDoMes(new Date("2026-12-15T12:00:00-03:00")).link, /brcarga\.com\.br\/telemedicina/);
+  assert.match(campanhaDoMes(new Date("2027-01-15T12:00:00-03:00")).link, /solidatransporte\.com\.br\/\?utm_source=email/);
 });

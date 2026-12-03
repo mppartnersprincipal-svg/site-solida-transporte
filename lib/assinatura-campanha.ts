@@ -17,7 +17,7 @@ export const CAMPANHAS = {
   "setembro-amarelo": { link: TELEMEDICINA },
   "outubro-rosa": { link: SITE },
   "novembro-azul": { link: TELEMEDICINA },
-  natal: { link: SITE },
+  natal: { link: TELEMEDICINA },
   /** Meses sem campanha */
   institucional: { link: SITE },
 } as const;
