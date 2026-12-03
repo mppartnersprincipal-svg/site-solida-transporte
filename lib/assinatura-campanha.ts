@@ -17,6 +17,7 @@ export const CAMPANHAS = {
   "setembro-amarelo": { link: TELEMEDICINA },
   "outubro-rosa": { link: SITE },
   "novembro-azul": { link: TELEMEDICINA },
+  natal: { link: SITE },
   /** Meses sem campanha */
   institucional: { link: SITE },
 } as const;
@@ -28,6 +29,7 @@ const POR_MES: Partial<Record<number, SlugCampanha>> = {
   9: "setembro-amarelo",
   10: "outubro-rosa",
   11: "novembro-azul",
+  12: "natal",
 };
 
 function mesEmBrasilia(agora: Date) {
