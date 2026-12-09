@@ -17,8 +17,6 @@ import { buttonClasses } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { WhatsAppCTAButton } from "@/components/whatsapp/WhatsAppCTAButton";
 import {
-  CARTA_EMITIDA_EM,
-  CARTA_URL,
   CERTIFICADO_URL,
   COBERTURAS,
   OUTROS_SEGUROS,
@@ -26,6 +24,11 @@ import {
   VIGENCIA,
   formatarData,
 } from "@/lib/seguro";
+import { getCartaAtual } from "@/lib/seguro-carta-dados";
+
+// A carta vem do Supabase (enviada em /admin/seguro). O envio revalida esta
+// página na hora; a 1 h é só garantia.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Seguro de Carga",
@@ -41,7 +44,9 @@ const ICONES_OUTROS = {
   vida: HeartHandshake,
 } as const;
 
-export default function SeguroPage() {
+export default async function SeguroPage() {
+  const carta = await getCartaAtual();
+
   return (
     <>
       <PageHero
@@ -69,7 +74,7 @@ export default function SeguroPage() {
                 <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
                   <div>
                     <dt className="text-ink-muted">Carta emitida em</dt>
-                    <dd className="mt-1 font-semibold">{formatarData(CARTA_EMITIDA_EM)}</dd>
+                    <dd className="mt-1 font-semibold">{formatarData(carta.emitidaEm)}</dd>
                   </div>
                   <div>
                     <dt className="text-ink-muted">Seguradora</dt>
@@ -77,9 +82,9 @@ export default function SeguroPage() {
                   </div>
                 </dl>
                 <a
-                  href={CARTA_URL}
+                  href={carta.url}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   data-track="Carta de adimplência (PDF)"
                   className={buttonClasses("primary", "lg") + " mt-8"}
                 >

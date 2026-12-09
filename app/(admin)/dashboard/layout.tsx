@@ -2,7 +2,7 @@ import { AdminShell } from "@/components/admin/AdminShell";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <AdminShell active="dashboard" wide>
+    <AdminShell wide>
       {children}
     </AdminShell>
   );

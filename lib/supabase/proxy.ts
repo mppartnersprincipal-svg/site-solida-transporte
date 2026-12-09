@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { papelDoUsuario, podeAcessar, rotaInicial } from "@/lib/acesso";
 
 /**
  * Renova a sessão do Supabase a cada request e protege a área administrativa.
@@ -50,9 +51,17 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
+  // Login "só carta" (papel 'seguro') não abre dashboard nem posts
+  if (isPrivate && user && !podeAcessar(papelDoUsuario(user), pathname)) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = rotaInicial(papelDoUsuario(user));
+    redirectUrl.search = "";
+    return NextResponse.redirect(redirectUrl);
+  }
+
   if (pathname === "/login" && user) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/dashboard";
+    redirectUrl.pathname = rotaInicial(papelDoUsuario(user));
     return NextResponse.redirect(redirectUrl);
   }
 

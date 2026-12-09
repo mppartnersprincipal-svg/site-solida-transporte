@@ -1,5 +1,5 @@
 import { AdminShell } from "@/components/admin/AdminShell";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <AdminShell active="posts">{children}</AdminShell>;
+  return <AdminShell>{children}</AdminShell>;
 }

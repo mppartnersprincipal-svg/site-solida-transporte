@@ -1,28 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BarChart3, ExternalLink, FileText, LogOut } from "lucide-react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/(admin)/admin/actions";
+import { AdminTabs } from "@/components/admin/AdminTabs";
+import { papelDoUsuario, rotaInicial } from "@/lib/acesso";
 import { cn } from "@/lib/utils";
-
-const TABS = [
-  { id: "dashboard", href: "/dashboard", label: "Dashboard", icon: BarChart3 },
-  { id: "posts", href: "/admin", label: "Posts", icon: FileText },
-] as const;
-
-type TabId = (typeof TABS)[number]["id"];
 
 /**
  * Casca compartilhada da área privada: header escuro com logo, abas
- * (Dashboard / Posts), link para o site, e-mail do usuário e Sair.
- * Usada pelos layouts de /admin e /dashboard.
+ * (Dashboard / Posts / Seguro, conforme o papel), link para o site, e-mail
+ * do usuário e Sair. Usada pelos layouts de /admin e /dashboard.
  */
 export async function AdminShell({
-  active,
   wide = false,
   children,
 }: {
-  active: TabId;
   wide?: boolean;
   children: React.ReactNode;
 }) {
@@ -30,6 +23,7 @@ export async function AdminShell({
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const papel = user ? papelDoUsuario(user) : "admin";
 
   const width = wide ? "max-w-7xl" : "max-w-6xl";
 
@@ -38,7 +32,7 @@ export async function AdminShell({
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-white">
         <div className={cn("mx-auto flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8", width)}>
           <div className="flex min-w-0 items-center gap-6">
-            <Link href="/dashboard" className="flex shrink-0 items-center gap-3">
+            <Link href={rotaInicial(papel)} className="flex shrink-0 items-center gap-3">
               <Image
                 src="/assets/solida-white-retina.png"
                 alt="Sólida Transporte"
@@ -47,28 +41,7 @@ export async function AdminShell({
                 className="h-8 w-auto"
               />
             </Link>
-            <nav aria-label="Área administrativa" className="flex items-center gap-1">
-              {TABS.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = tab.id === active;
-                return (
-                  <Link
-                    key={tab.id}
-                    href={tab.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors",
-                      isActive
-                        ? "bg-white text-ink"
-                        : "text-white/70 hover:bg-white/10 hover:text-white"
-                    )}
-                  >
-                    <Icon aria-hidden className="size-4" />
-                    <span className="hidden sm:inline">{tab.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
+            <AdminTabs papel={papel} />
           </div>
 
           <div className="flex items-center gap-4">

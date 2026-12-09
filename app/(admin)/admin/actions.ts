@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { papelDoUsuario, rotaInicial } from "@/lib/acesso";
 import { createClient } from "@/lib/supabase/server";
 import { slugify } from "@/lib/utils";
 import type { PostStatus } from "@/lib/blog";
@@ -28,6 +29,9 @@ async function requireUser() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
+  // Login "só carta" não mexe em posts, mesmo chamando a action direto
+  const papel = papelDoUsuario(user);
+  if (papel !== "admin") redirect(rotaInicial(papel));
   return { supabase, user };
 }
 

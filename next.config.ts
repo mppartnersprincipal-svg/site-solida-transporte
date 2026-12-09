@@ -58,6 +58,11 @@ const LEGACY_POST_SLUGS = [
 ];
 
 const nextConfig: NextConfig = {
+  // Envio da carta de adimplência (/admin/seguro): PDF de até 4 MB por
+  // Server Action. O padrão é 1 MB; a Vercel corta o corpo em 4,5 MB.
+  experimental: {
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   async redirects() {
     return [
       ...MIGRATED_POST_SLUGS.map((slug) => ({
@@ -95,6 +100,14 @@ const nextConfig: NextConfig = {
       {
         source: "/nossas-unidades",
         destination: "/",
+        permanent: false,
+      },
+      // Endereço antigo do PDF da carta de adimplência (já compartilhado por
+      // aí). Desde 09/12/2026 a carta do mês vem do Supabase; o link antigo
+      // leva à página, que sempre mostra a carta em vigor.
+      {
+        source: "/seguro/carta-de-adimplencia.pdf",
+        destination: "/seguro",
         permanent: false,
       },
       // Rota de listagem antiga com "page/N" (paginação do WordPress)

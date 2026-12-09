@@ -1,20 +1,23 @@
 /**
  * Dados da página /seguro.
  *
- * TROCA MENSAL DA CARTA DE ADIMPLÊNCIA (a Sólida manda uma nova todo mês):
- * 1. Substituir `public/seguro/carta-de-adimplencia.pdf` pelo PDF novo (mesmo nome)
- * 2. Atualizar `CARTA_EMITIDA_EM` abaixo com a data que está escrita na carta
+ * CARTA DE ADIMPLÊNCIA: desde 09/12/2026 a Sólida envia a carta do mês pela
+ * tela /admin/seguro (tabela `seguro_cartas` + bucket `seguro-cartas`), sem
+ * deploy. A carta abaixo é só a RESERVA, mostrada se não houver nenhuma no
+ * banco ou se o banco não responder (ver `lib/seguro-carta-dados.ts`). Para
+ * atualizar a reserva: trocar `public/seguro/carta-de-adimplencia-reserva.pdf`
+ * e `CARTA_EMITIDA_EM`.
  *
  * O CERTIFICADO pode ser publicado inteiro (dono, Audio 4, 08/10/2026). Sigilosas
  * são as TAXAS do seguro, que estão só na apólice — a apólice nunca vai ao site.
  * Na renovação anual: trocar `public/seguro/certificado-de-seguro.pdf` e `VIGENCIA`.
  */
 
-/** Data de emissão da carta vigente (AAAA-MM-DD), como escrita no PDF. */
+/** Data de emissão da carta de reserva (AAAA-MM-DD), como escrita no PDF. */
 export const CARTA_EMITIDA_EM = "2026-12-04";
 
 /** `?v=` muda a cada carta para o navegador não mostrar a versão antiga do cache. */
-export const CARTA_URL = `/seguro/carta-de-adimplencia.pdf?v=${CARTA_EMITIDA_EM}`;
+export const CARTA_URL = `/seguro/carta-de-adimplencia-reserva.pdf?v=${CARTA_EMITIDA_EM}`;
 
 export const SEGURADORA = "Yelum Seguros S.A. (Grupo HDI)";
 
